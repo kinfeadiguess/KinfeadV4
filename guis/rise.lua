@@ -252,7 +252,8 @@ local function downloadFile(path, func)
 		if path:find('.lua') then
 			res = '--KnifeadV4 cache marker.\n'..res
 		end
-		writefile(path, res)
+		pcall(writefile, path, res)
+		return (func or function(x) return x end)(res)
 	end
 	return (func or readfile)(path)
 end

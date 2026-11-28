@@ -214,7 +214,8 @@ do
 				data = '--KnifeadV4 cache marker.\n'..data
 			end
 
-			writefile(path, data)
+			pcall(writefile, path, data)
+			return (callback or function(x) return x end)(data)
 		end
 
 		return (callback or readfile)(path)

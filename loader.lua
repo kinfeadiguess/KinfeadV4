@@ -25,7 +25,8 @@ local function downloadFile(path, func)
 		if path:find('.lua') then
 			res = '--KnifeadV4 cache marker.\n'..res
 		end
-		writefile(path, res)
+		pcall(writefile, path, res)
+		return (func or function(x) return x end)(res)
 	end
 	return (func or readfile)(path)
 end
@@ -54,5 +55,14 @@ if not shared.KnifeadDev then
 end
 
 writefile('knifead/profiles/asset.txt', '1')
+
+-- Force re-download if version changed (clears stale cached scripts)
+local KNIFEAD_VERSION = '1.0.3'
+if not isfile('knifead/profiles/version.txt') or readfile('knifead/profiles/version.txt') ~= KNIFEAD_VERSION then
+	for _, f in {'knifead/main.lua', 'knifead/guis/new.lua', 'knifead/games/universal.lua'} do
+		pcall(writefile, f, '')
+	end
+	writefile('knifead/profiles/version.txt', KNIFEAD_VERSION)
+end
 
 return loadstring(downloadFile('knifead/main.lua'), 'main')()
