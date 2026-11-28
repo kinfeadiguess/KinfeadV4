@@ -203,7 +203,7 @@ do
 			createDownloader(path)
 
 			local success, data = pcall(function()
-				return game:HttpGet('https://raw.githubusercontent.com/KnifeadV4/KnifeadV4/'..readfile('knifead/profiles/commit.txt')..'/'..select(1, path:gsub('knifead/', '')), true)
+				return game:HttpGet('https://raw.githubusercontent.com/kinfeadiguess/KnifeadV4/'..readfile('knifead/profiles/commit.txt')..'/'..select(1, path:gsub('knifead/', '')), true)
 			end)
 
 			if not success or data == '404: Not Found' then
@@ -1092,7 +1092,7 @@ function vape:LoadGUI()
 			if shared.KnifeadDev then
 				loadstring(readfile('knifead/loader.lua'), 'loader')()
 			else
-				loadstring(game:HttpGet('https://raw.githubusercontent.com/KnifeadV4/KnifeadV4/'..readfile('knifead/profiles/commit.txt')..'/loader.lua', true))()
+				loadstring(game:HttpGet('https://raw.githubusercontent.com/kinfeadiguess/KnifeadV4/'..readfile('knifead/profiles/commit.txt')..'/loader.lua', true))()
 			end
 		end,
 		Tooltip = 'This will set your profile to the default settings of KnifeadV4'
@@ -1113,7 +1113,7 @@ function vape:LoadGUI()
 			if shared.KnifeadDev then
 				loadstring(readfile('knifead/loader.lua'), 'loader')()
 			else
-				loadstring(game:HttpGet('https://raw.githubusercontent.com/KnifeadV4/KnifeadV4/'..readfile('knifead/profiles/commit.txt')..'/loader.lua', true))()
+				loadstring(game:HttpGet('https://raw.githubusercontent.com/kinfeadiguess/KnifeadV4/'..readfile('knifead/profiles/commit.txt')..'/loader.lua', true))()
 			end
 		end,
 		Tooltip = 'Reloads vape for debugging purposes'
@@ -1246,7 +1246,7 @@ function vape:LoadGUI()
 				if shared.KnifeadDev then
 					loadstring(readfile('knifead/loader.lua'), 'loader')()
 				else
-					loadstring(game:HttpGet('https://raw.githubusercontent.com/KnifeadV4/KnifeadV4/'..readfile('knifead/profiles/commit.txt')..'/loader.lua', true))()
+					loadstring(game:HttpGet('https://raw.githubusercontent.com/kinfeadiguess/KnifeadV4/'..readfile('knifead/profiles/commit.txt')..'/loader.lua', true))()
 				end
 			end
 		end,

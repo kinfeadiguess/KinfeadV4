@@ -11,8 +11,8 @@ local delfile = delfile or function(file)
 	writefile(file, '')
 end
 
-local BRANCH = 'main'
-local BASE_URL = 'https://raw.githubusercontent.com/7GrandDadPGN/VapeCompiled/'..BRANCH..'/'
+local BRANCH = 'master'
+local BASE_URL = 'https://raw.githubusercontent.com/kinfeadiguess/KnifeadV4/'..BRANCH..'/'
 
 local function downloadFile(path, func)
 	if not isfile(path) then
