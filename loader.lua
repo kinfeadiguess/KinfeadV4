@@ -12,7 +12,7 @@ local delfile = delfile or function(file)
 end
 
 local BRANCH = 'master'
-local BASE_URL = 'https://raw.githubusercontent.com/kinfeadiguess/KnifeadV4/'..BRANCH..'/'
+local BASE_URL = 'https://raw.githubusercontent.com/kinfeadiguess/kinfeadv4/'..BRANCH..'/'
 
 local function downloadFile(path, func)
 	if not isfile(path) then
