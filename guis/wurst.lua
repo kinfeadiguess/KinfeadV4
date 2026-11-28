@@ -70,7 +70,7 @@ end
 
 local function downloadFile(path, func)
 	if not isfile(path) then
-		local suc, res = pcall(function() return game:HttpGet('https://raw.githubusercontent.com/kinfeadiguess/KnifeadV4/'..readfile('knifead/profiles/commit.txt')..'/'..select(1, path:gsub('knifead/', '')), true) end)
+		local suc, res = pcall(function() return game:HttpGet('https://raw.githubusercontent.com/kinfeadiguess/KnifeadV4/master/'..select(1, path:gsub('knifead/', '')), true) end)
 		if not suc or res == '404: Not Found' then error(res) end
 		if path:find('.lua') then res = '--KnifeadV4 cache marker.\n'..res end
 		writefile(path, res)
