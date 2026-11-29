@@ -25,7 +25,7 @@ local function downloadFile(path, func)
 	local cached = nil
 	if isfile(path) then
 		local ok, content = pcall(readfile, path)
-		if ok and content and content:find('--KnifeadV4 cache marker', 1, true) then
+		if ok and content and content:find('--KnifeadV4 cache marker v2', 1, true) then
 			cached = content
 		end
 	end
@@ -37,7 +37,7 @@ local function downloadFile(path, func)
 			error(res)
 		end
 		if path:find('.lua') then
-			res = '--KnifeadV4 cache marker.\n'..res
+			res = '--KnifeadV4 cache marker v2.\n'..res
 		end
 		pcall(writefile, path, res)
 		return (func or function(x) return x end)(res)

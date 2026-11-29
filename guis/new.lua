@@ -211,7 +211,7 @@ do
 			end
 
 			if path:find('.lua') then
-				data = '--KnifeadV4 cache marker.\n'..data
+				data = '--KnifeadV4 cache marker v2.\n'..data
 			end
 
 			pcall(writefile, path, data)
