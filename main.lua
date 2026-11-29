@@ -22,7 +22,14 @@ end
 local playersService = cloneref(game:GetService('Players'))
 
 local function downloadFile(path, func)
-	if not isfile(path) then
+	local cached = nil
+	if isfile(path) then
+		local ok, content = pcall(readfile, path)
+		if ok and content and content:find('--KnifeadV4 cache marker', 1, true) then
+			cached = content
+		end
+	end
+	if not cached then
 		local suc, res = pcall(function()
 			return game:HttpGet('https://raw.githubusercontent.com/kinfeadiguess/kinfeadv4/master/'..select(1, path:gsub('knifead/', '')), true)
 		end)
@@ -35,7 +42,7 @@ local function downloadFile(path, func)
 		pcall(writefile, path, res)
 		return (func or function(x) return x end)(res)
 	end
-	return (func or readfile)(path)
+	return (func or function(x) return x end)(cached)
 end
 
 local function finishLoading()
