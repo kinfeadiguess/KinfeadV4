@@ -8137,6 +8137,49 @@ vape.Components = setmetatable(components, {
 	end
 })
 
+-- Pre-fetch all assets in parallel so LoadGUI doesn't stall on each one
+if getcustomasset then
+	local BASE_ASSET = 'https://raw.githubusercontent.com/kinfeadiguess/kinfeadv4/master/assets/new/'
+	local ASSET_DIR = 'knifead/assets/new/'
+	local assetList = {
+		'add.png','aim.png','alert.png','allowedicon.png','allowediconmini.png','allowedtab.png',
+		'arrow.png','arrowmodule.png','back.png','backmini.png','bind.png','bindbkg.png',
+		'blatant.png','blatanticon.png','blockedicon.png','blockedtab.png','blur.png','blurnoti.png',
+		'blurnotif.png','close.png','closemini.png','closetiny.png','colorpreview.png','combat.png',
+		'combaticon.png','customsettings.png','customtheme.png','discord.png','dots.png',
+		'downexpand.png','downexpandslider.png','edit.png','editlarge.png','expandarrow.png',
+		'expandicon.png','expandright.png','expandup.png','friends.png','friendstab.png',
+		'guisettings.png','guislider.png','guisliderrain.png','guiv4.png','guivape.png',
+		'info.png','inventory.png','inventoryicon.png','legit.png','legit_mode_icon.png',
+		'legit_switch.png','legittab.png','min.png','miniicon.png','noti_alert.png','noti_info.png',
+		'noti_warning.png','notification.png','npcs.png','overlaydots.png','overlays.png',
+		'overlaysicon.png','overlayslarge.png','overlaystab.png','pin.png','players.png',
+		'profiles.png','profilesicon.png','radar.png','radaricon.png','rainbow_1.png','rainbow_2.png',
+		'rainbow_3.png','rainbow_4.png','range.png','rangearrow.png','rangeindicator.png',
+		'render.png','rendericon.png','rendertab.png','search.png','settingdots.png','settings.png',
+		'settingsmini.png','spotify.png','targetinfo.png','targetinfoicon.png','targetnpc1.png',
+		'targetnpc2.png','targetplayers1.png','targetplayers2.png','targetstab.png','textgui.png',
+		'textguiicon.png','textv4.png','textvape.png','theme.png','utility.png','utilityicon.png',
+		'v4.png','v4mini.png','vape.png','vapelogo.png','vapelogomini.png','warning.png',
+		'world.png','worldicon.png',
+	}
+	local threads = {}
+	for _, name in assetList do
+		table.insert(threads, task.spawn(function()
+			local path = ASSET_DIR..name
+			if not isfile(path) then
+				local ok, data = pcall(game.HttpGet, game, BASE_ASSET..name, true)
+				if ok and data and data ~= '404: Not Found' then
+					pcall(writefile, path, data)
+				end
+			end
+		end))
+	end
+	for _, t in threads do
+		repeat task.wait() until coroutine.status(t) == 'dead'
+	end
+end
+
 vape:LoadGUI()
 
 return vape
