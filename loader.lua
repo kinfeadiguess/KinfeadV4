@@ -64,7 +64,7 @@ end
 writefile('knifead/profiles/asset.txt', '1')
 
 -- Force re-download if version changed (clears stale cached scripts)
-local KNIFEAD_VERSION = '1.0.4'
+local KNIFEAD_VERSION = '1.0.5'
 if not isfile('knifead/profiles/version.txt') or readfile('knifead/profiles/version.txt') ~= KNIFEAD_VERSION then
 	for _, f in {'knifead/main.lua', 'knifead/guis/new.lua', 'knifead/games/universal.lua'} do
 		pcall(writefile, f, '')
